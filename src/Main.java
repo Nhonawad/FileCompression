@@ -1,28 +1,15 @@
-import java.util.Scanner;
-
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.print("Enter the zip format: RAR/ZIP/JAR: ");
-        String name = scanner.nextLine();
-        ICompression compFileType = null;
-
-        if (name.equalsIgnoreCase("RAR")) {
-             compFileType = new RarComp();
-        } else if (name.equalsIgnoreCase("ZIP")) {
-             compFileType = new ZipComp();
-        } else if (name.equalsIgnoreCase("JAR")) {
-             compFileType = new JarComp();
-        } else {
-            System.out.println("Invalid format selected.");
-        }
-        scanner.close();
-
-
-        Compress fileType = new Compress(compFileType);
-        fileType.compressFile("SampleFile.txt");
-        System.out.println("Compression completed.");
+        Study studyStrategy;
+        System.out.println("Study Plan for today:");
+        studyStrategy = new Study(new Revise());
+        studyStrategy.studyPlan("Design Patterns",1);
+        studyStrategy = new Study(new MockSession());
+        studyStrategy.studyPlan("Java Programming",2);
+        studyStrategy = new Study(new DeepStudy());
+        studyStrategy.studyPlan("System Design",3);
 
     }
 }
