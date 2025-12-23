@@ -1,3 +1,3 @@
-public interface CompressionIntf {
+public interface ICompression {
     public void compressFile(String fileName) ;
 }

@@ -1,6 +1,6 @@
 public class Compress {
-    private final CompressionIntf compressionStrategy;
-    public Compress(CompressionIntf compressionStrategy){
+    private final ICompression compressionStrategy;
+    public Compress(ICompression compressionStrategy){
         this.compressionStrategy = compressionStrategy;
     }
     public void compressFile(String fileName){
